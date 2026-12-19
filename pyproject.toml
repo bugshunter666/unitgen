@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitgen-cli"
+version = "0.1.0"
+description = "Generate a systemd service and timer for a command, validate them, then print them"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Ayman" }]
+keywords = ["systemd", "systemd-timer", "linux", "sysadmin", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Systems Administration",
+]
+
+[project.scripts]
+unitgen = "unitgen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ahmedayman/unitgen"
+
+[tool.setuptools]
+packages = ["unitgen"]
