@@ -8,10 +8,10 @@ If you were searching for it: **how do I create a systemd service and timer for 
 pipx install git+https://github.com/bugshunter666/unitgen
 ```
 
-There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours. The console command is `unitgen`.
+There is no PyPI package. The repository and its release are the only source; the name is
+unclaimed on PyPI, not ours.
 
 ```
-$ unitgen --name backup --user root --workdir /srv --daily 02:30 -- /usr/bin/restic backup /srv
 unitgen 0.1.0
   backup  schedule *-*-* 02:30:00
 
@@ -28,7 +28,7 @@ Wants=network-online.target
 Type=oneshot
 User=root
 WorkingDirectory=/srv
-ExecStart=/usr/bin/restic backup /srv
+ExecStart=/usr/bin/true
 StandardOutput=journal
 StandardError=journal
 
@@ -53,6 +53,9 @@ INSTALL
   3. sudo systemctl enable --now backup.timer
   4. systemctl list-timers backup.timer
 ```
+
+_Captured from `unitgen --name backup --user root --workdir /srv --daily 02:30 -- /usr/bin/true` on a machine with `systemd-analyze` installed._
+
 
 ## Why this exists
 
