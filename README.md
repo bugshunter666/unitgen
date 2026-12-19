@@ -8,7 +8,7 @@ If you were searching for it: **how do I create a systemd service and timer for 
 pipx install git+https://github.com/bugshunter666/unitgen
 ```
 
-A PyPI package is coming; until then install from the repository. The console command is `unitgen`.
+There is no PyPI package. Install from the repository. The name is unclaimed on PyPI, not ours. The console command is `unitgen`.
 
 ```
 $ unitgen --name backup --user root --workdir /srv --daily 02:30 -- /usr/bin/restic backup /srv
