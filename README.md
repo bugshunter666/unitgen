@@ -86,6 +86,8 @@ Options: `--description`, `--user`, `--group`, `--workdir`, `--env KEY=VALUE` (r
 Exit codes: `0` generated and validated, `1` generated but `systemd-analyze verify` rejected
 it, `3` the input cannot be turned into a unit.
 
+Code 2 is not used by this tool. A usage error exits 3, because the parser's default of 2 would otherwise be indistinguishable from a real result.
+
 ## Cron conversion
 
 `--from-cron` accepts what maps cleanly:
