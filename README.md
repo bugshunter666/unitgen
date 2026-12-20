@@ -1,5 +1,7 @@
 # unitgen
 
+[![test](https://github.com/bugshunter666/unitgen/actions/workflows/test.yml/badge.svg)](https://github.com/bugshunter666/unitgen/actions/workflows/test.yml)
+
 Generate a systemd service and timer for a command, validate them, then print them.
 
 If you were searching for it: **how do I create a systemd service and timer for my script**.
