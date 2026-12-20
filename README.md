@@ -14,7 +14,7 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-unitgen 0.1.0
+unitgen 0.1.1
   backup  schedule *-*-* 02:30:00
 
 VALIDATED
@@ -30,7 +30,7 @@ Wants=network-online.target
 Type=oneshot
 User=root
 WorkingDirectory=/srv
-ExecStart=/usr/bin/true
+ExecStart=/tmp/backup.sh
 StandardOutput=journal
 StandardError=journal
 
