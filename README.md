@@ -122,7 +122,7 @@ step ranges. The error names the field and tells you to write `OnCalendar` yours
 ## Development
 
 ```
-git clone https://github.com/ahmedayman/unitgen
+git clone https://github.com/bugshunter666/unitgen
 cd unitgen
 python3 -m unittest discover -s tests
 ```
