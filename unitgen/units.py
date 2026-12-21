@@ -141,9 +141,32 @@ def escape_exec_arg(arg: str) -> str:
     return arg.replace("%", "%%")
 
 
+def escape_env_assignment(item: str) -> str:
+    """Quote one Environment= assignment for systemd.
+
+    systemd splits Environment= on whitespace and expands % specifiers inside the
+    value, so a value with a space needs double quotes and every literal percent
+    has to be doubled. Without this, --env 'MSG=hello world' set MSG to "hello"
+    and --env 'PCT=100%' was rejected as a bad specifier, while systemd-analyze
+    verify still called the unit valid.
+    """
+    key, sep, value = item.partition("=")
+    if not sep or not key:
+        raise ValueError(f"environment entries need KEY=VALUE, got {item!r}")
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+    if any(ch in value for ch in ' \t"\\'):
+        escaped = f'"{escaped}"'
+    return f"{key}={escaped}"
+
+
+def escape_setting_value(value: str) -> str:
+    """Double the percent signs in a plain setting value so systemd keeps them."""
+    return value.replace("%", "%%")
+
+
 def service_text(spec: UnitSpec) -> str:
     spec.validate()
-    description = spec.description or f"Run {spec.name}"
+    description = escape_setting_value(spec.description or f"Run {spec.name}")
     lines = [
         "[Unit]",
         f"Description={description}",
@@ -158,11 +181,9 @@ def service_text(spec: UnitSpec) -> str:
     if spec.group:
         lines.append(f"Group={spec.group}")
     if spec.workdir:
-        lines.append(f"WorkingDirectory={spec.workdir}")
+        lines.append(f"WorkingDirectory={escape_setting_value(spec.workdir)}")
     for item in spec.environment:
-        if "=" not in item:
-            raise ValueError(f"environment entries need KEY=VALUE, got {item!r}")
-        lines.append(f"Environment={item}")
+        lines.append(f"Environment={escape_env_assignment(item)}")
     lines.append("ExecStart=" + " ".join(escape_exec_arg(a) for a in spec.command))
     lines.append("StandardOutput=journal")
     lines.append("StandardError=journal")
