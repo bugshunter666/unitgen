@@ -14,7 +14,7 @@ There is no PyPI package. The repository and its release are the only source; th
 unclaimed on PyPI, not ours.
 
 ```
-unitgen 0.1.1
+unitgen 0.1.2
   backup  schedule *-*-* 02:30:00
 
 VALIDATED
@@ -56,7 +56,7 @@ INSTALL
   4. systemctl list-timers backup.timer
 ```
 
-_Captured from `unitgen --name backup --user root --workdir /srv --daily 02:30 -- /usr/bin/true` on a machine with `systemd-analyze` installed._
+_Captured from `unitgen --name backup --user root --workdir /srv --daily 02:30 -- /tmp/backup.sh` on a machine with `systemd-analyze` installed._
 
 
 ## Why this exists
@@ -81,7 +81,8 @@ unitgen --name migrate --no-timer --workdir /srv/app --env MODE=prod -- /srv/app
 unitgen --name report --on-calendar 'Mon *-*-* 03:00:00' --exec '/opt/report.sh --week'
 ```
 
-Options: `--description`, `--user`, `--group`, `--workdir`, `--env KEY=VALUE` (repeatable),
+Options: `--description`, `--user`, `--group`, `--workdir`, `--env KEY=VALUE` (repeatable; a value
+with a space is quoted for you and a literal `%` is doubled, because systemd expands both),
 `--daily HH:MM`, `--from-cron`, `--on-calendar`, `--no-timer`, `--out DIR` (keep the files),
 `--json`.
 
