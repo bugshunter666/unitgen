@@ -10,6 +10,7 @@ from unitgen.units import (
     ScheduleError,
     UnitSpec,
     cron_to_calendar,
+    escape_env_assignment,
     escape_exec_arg,
     service_text,
     timer_text,
@@ -89,6 +90,26 @@ class UnitTests(unittest.TestCase):
     def test_environment_needs_key_value(self):
         with self.assertRaises(ValueError):
             service_text(self.spec(environment=["JUSTAKEY"]))
+
+    def test_environment_value_with_a_space_is_quoted(self):
+        text = service_text(self.spec(environment=["MSG=hello world"]))
+        self.assertIn('Environment=MSG="hello world"', text)
+        self.assertNotIn("Environment=MSG=hello world", text)
+
+    def test_environment_percent_is_doubled(self):
+        text = service_text(self.spec(environment=["PCT=100%"]))
+        self.assertIn("Environment=PCT=100%%", text)
+
+    def test_environment_quotes_are_escaped(self):
+        self.assertEqual(escape_env_assignment('Q=he said "hi"'), 'Q="he said \\"hi\\""')
+        self.assertEqual(escape_env_assignment("K=back\\slash"), 'K="back\\\\slash"')
+
+    def test_plain_environment_value_is_left_alone(self):
+        self.assertEqual(escape_env_assignment("PLAIN=value"), "PLAIN=value")
+
+    def test_description_percent_is_doubled(self):
+        text = service_text(self.spec(description="Nightly 100% backup"))
+        self.assertIn("Description=Nightly 100%% backup", text)
 
     def test_write_units(self):
         with tempfile.TemporaryDirectory() as tmp:
