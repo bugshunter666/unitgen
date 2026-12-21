@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitgen-cli"
-version = "0.1.1"
+version = "0.1.2"
 description = "Generate a systemd service and timer for a command, validate them, then print them"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -24,7 +24,7 @@ classifiers = [
 unitgen = "unitgen.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/ahmedayman/unitgen"
+Homepage = "https://github.com/bugshunter666/unitgen"
 
 [tool.setuptools]
 packages = ["unitgen"]
